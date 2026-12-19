@@ -1,3 +1,13 @@
+<?php
+// 日本語の新着情報（お知らせ・メディア掲載・活動報告・採用）だけ、日本語の記事ページとして表示する。
+// それ以外の投稿（英語側）は、これまでと同じ表示のまま。
+$ndmc_jp_cats = array( 'news-info', 'news-media', 'news-report', 'news-recruit' );
+if ( ! has_category( $ndmc_jp_cats, get_queried_object_id() ) ) :
+?>
+<?php get_header(); ?>
+
+<?php get_footer(); ?>
+<?php else : ?>
 <?php get_header(); ?>
 <style>
 .ndmc-single{background:#FAFAF5;color:#171717;font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;letter-spacing:.02em}
@@ -13,7 +23,7 @@
 @media (max-width:760px){.ndmc-single__in{padding:40px 20px 72px}}
 </style>
 <?php while ( have_posts() ) : the_post(); $cats = get_the_category(); ?>
-<article <?php post_class( 'ndmc-single' ); ?>>
+<article lang="ja" <?php post_class( 'ndmc-single' ); ?>>
 <div class="ndmc-single__in">
 <nav class="ndmc-single__crumb" aria-label="パンくずリスト"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">トップ</a> ＞ <?php if ( $cats ) : ?><a href="<?php echo esc_url( get_category_link( $cats[0]->term_id ) ); ?>"><?php echo esc_html( $cats[0]->name ); ?></a> ＞ <?php endif; ?><?php the_title(); ?></nav>
 <p class="ndmc-single__meta"><time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d' ) ); ?>"><?php echo esc_html( get_the_date( 'Y.m.d' ) ); ?></time><?php if ( $cats ) : ?><a class="ndmc-single__cat" href="<?php echo esc_url( get_category_link( $cats[0]->term_id ) ); ?>"><?php echo esc_html( $cats[0]->name ); ?></a><?php endif; ?></p>
@@ -24,3 +34,4 @@
 </article>
 <?php endwhile; ?>
 <?php get_footer(); ?>
+<?php endif; ?>
