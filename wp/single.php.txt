@@ -10,17 +10,42 @@ if ( ! has_category( $ndmc_jp_cats, get_queried_object_id() ) ) :
 <?php else : ?>
 <?php get_header( 'jp' ); ?>
 <style>
-.ndmc-single{background:#FAFAF5;color:#171717;font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;letter-spacing:.02em}
-.ndmc-single__in{max-width:820px;margin:0 auto;padding:56px 40px 96px}
-.ndmc-single__crumb{font-size:12px;margin-bottom:28px}.ndmc-single__crumb a{color:#171717}
-.ndmc-single__meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:13px;margin:0 0 16px}
-.ndmc-single__cat{font-size:11px;font-weight:700;background:#171717;color:#fff!important;padding:1px 10px;text-decoration:none}
-.ndmc-single h1{font-family:'Shippori Mincho','Noto Sans JP',serif;font-weight:600;font-size:clamp(24px,6vw,34px);line-height:1.55;letter-spacing:.06em;margin:0 0 24px;text-align:left}
-.ndmc-single__body{font-size:16px;line-height:2}
-.ndmc-single__body h2{font-family:'Shippori Mincho','Noto Sans JP',serif;font-size:24px;font-weight:600;line-height:1.6;text-align:left;margin:40px 0 16px}
-.ndmc-single__body p{margin:0 0 20px}.ndmc-single__body img{max-width:100%;height:auto}
-.ndmc-single__back{display:inline-block;margin-top:40px;font-size:13px;color:#171717}
-@media (max-width:760px){.ndmc-single__in{padding:40px 20px 72px}}
+body.ndmc-jp .ndmc-single{background:#FAFAF5;color:#171717;font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;letter-spacing:.03em}
+body.ndmc-jp .ndmc-single__in{max-width:840px;margin:0 auto;padding:40px 40px 120px}
+body.ndmc-jp .ndmc-single__crumb{font-size:12px;color:#55554F;margin:0 0 56px}
+body.ndmc-jp .ndmc-single__crumb a{color:#55554F}
+body.ndmc-jp .ndmc-single__meta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:13px;margin:0 0 20px;letter-spacing:.08em}
+body.ndmc-jp .ndmc-single__cat{font-size:11px;font-weight:700;background:#171717;color:#fff!important;padding:2px 12px;text-decoration:none;letter-spacing:.1em}
+body.ndmc-jp .ndmc-single h1{font-family:'Shippori Mincho','Noto Sans JP',serif;font-weight:600;font-size:clamp(25px,5.4vw,36px);line-height:1.6;letter-spacing:.06em;margin:0 0 32px;text-align:left}
+body.ndmc-jp .ndmc-single__body{font-size:16px;line-height:2.1}
+body.ndmc-jp .ndmc-single__body .ndmc-post{max-width:none;margin:0}
+body.ndmc-jp .ndmc-single__body .ndmc-post > * + *{margin-top:36px}
+body.ndmc-jp .ndmc-single__body .ndmc-post > p + p{margin-top:20px}
+body.ndmc-jp .ndmc-single__body .ndmc-lead{font-size:15px;line-height:2;color:#3A3A38;padding:0 0 40px;border-bottom:1px solid #171717}
+body.ndmc-jp .ndmc-single__body figure{margin-top:48px}
+body.ndmc-jp .ndmc-single__body figcaption{padding-top:12px!important}
+body.ndmc-jp .ndmc-single__body h2{font-family:'Shippori Mincho','Noto Sans JP',serif;font-size:clamp(21px,4.6vw,25px);font-weight:600;line-height:1.6;letter-spacing:.06em;text-align:left;margin-top:80px!important;padding:0!important}
+body.ndmc-jp .ndmc-single__body h2 + dl,body.ndmc-jp .ndmc-single__body h2 + ul,body.ndmc-jp .ndmc-single__body h2 + p{margin-top:20px!important}
+body.ndmc-jp .ndmc-single__body dl{column-gap:0!important}
+body.ndmc-jp .ndmc-single__body dt{padding:18px 0!important}
+body.ndmc-jp .ndmc-single__body dd{padding:18px 0 18px 24px!important;line-height:1.9}
+body.ndmc-jp .ndmc-single__body ul li{padding:22px 0!important;line-height:2}
+body.ndmc-jp .ndmc-single__body ul li strong{display:block;margin-bottom:6px;font-size:16px}
+body.ndmc-jp .ndmc-single__body p{margin:0}
+body.ndmc-jp .ndmc-single__body img{max-width:100%;height:auto}
+body.ndmc-jp .ndmc-single__body .ndmc-src{margin-top:64px;min-height:72px!important;padding:0 28px!important;font-size:15px}
+body.ndmc-jp .ndmc-single__body .ndmc-post > p:has(.ndmc-src){margin-top:64px}
+body.ndmc-jp .ndmc-single__body .ndmc-post > p:has(.ndmc-src) .ndmc-src{margin-top:0}
+body.ndmc-jp .ndmc-single__body .ndmc-tags{margin-top:20px!important;gap:8px!important}
+body.ndmc-jp .ndmc-single__body .ndmc-tags span{padding:2px 12px!important;color:#55554F}
+body.ndmc-jp .ndmc-single__back{display:inline-flex;align-items:center;min-height:44px;margin-top:56px;font-size:13px;color:#171717}
+@media (max-width:760px){
+body.ndmc-jp .ndmc-single__in{padding:28px 20px 88px}
+body.ndmc-jp .ndmc-single__crumb{margin-bottom:36px}
+body.ndmc-jp .ndmc-single__body h2{margin-top:64px!important}
+body.ndmc-jp .ndmc-single__body dd{padding:0 0 18px!important}
+body.ndmc-jp .ndmc-single__body dt{padding:18px 0 4px!important}
+}
 </style>
 <?php while ( have_posts() ) : the_post(); $cats = get_the_category(); ?>
 <article lang="ja" <?php post_class( 'ndmc-single' ); ?>>
