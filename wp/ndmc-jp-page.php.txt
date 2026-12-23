@@ -1,0 +1,25 @@
+<?php
+/*
+Template Name: 日本語ページ（新）
+*/
+get_header( 'jp' );
+while ( have_posts() ) : the_post();
+	$ndmc_html = apply_filters( 'the_content', get_the_content() );
+	if ( strpos( $ndmc_html, '<!--NDMC_NEWS-->' ) !== false ) {
+		// トップの「新着情報」：日本語カテゴリの新しい記事を4件まで並べる
+		$ndmc_rows = '';
+		$ndmc_q    = new WP_Query( array( 'post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 4, 'category_name' => 'news-info,news-media,news-report,news-recruit', 'no_found_rows' => true ) );
+		while ( $ndmc_q->have_posts() ) {
+			$ndmc_q->the_post();
+			$ndmc_c    = get_the_category();
+			$ndmc_rows .= '<li style="border-bottom: 1px solid #D5D5CE"><a href="' . esc_url( get_permalink() ) . '" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding: 16px 0; text-decoration: none"><span style="flex: 0 0 100px; font-size: 13px">' . esc_html( get_the_date( 'Y.m.d' ) ) . '</span><span style="flex: 0 0 auto; font-size: 11px; font-weight: 700; background: #171717; color: #FFFFFF; padding: 1px 10px">' . esc_html( $ndmc_c ? $ndmc_c[0]->name : 'お知らせ' ) . '</span><span style="flex: 1 1 300px; text-decoration: underline; text-underline-offset: 4px">' . esc_html( get_the_title() ) . '</span></a></li>';
+		}
+		wp_reset_postdata();
+		if ( '' === $ndmc_rows ) {
+			$ndmc_rows = '<li style="padding: 16px 0; border-bottom: 1px solid #D5D5CE; font-size: 14px">新着情報は準備中です。</li>';
+		}
+		$ndmc_html = str_replace( '<!--NDMC_NEWS-->', $ndmc_rows, $ndmc_html );
+	}
+	echo $ndmc_html; // phpcs:ignore
+endwhile;
+get_footer( 'jp' );
